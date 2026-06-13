@@ -86,6 +86,50 @@ The helper script combines those steps:
 bash deploy/quick_start.sh --model bernini-full --download --port 7860
 ```
 
+## Cloud Autostart
+
+For platforms that execute scripts from `/start.d`, this repo includes:
+
+```text
+deploy/autostart_bernini_ui.sh
+```
+
+The current instance is configured with:
+
+```text
+/start.d/bernini-ui.sh
+```
+
+Default autostart behavior:
+
+- project: `/workspace/bernini_full_ui_handoff`
+- model: `pretrained_models/Bernini-Diffusers`
+- port: `7860`
+- GPUs: `4`
+- Ulysses: `4`
+- listen address: `0.0.0.0` from `gradio_demo.py`
+- log file: `deploy/bernini_ui_7860.log`
+- restart on crash: enabled
+- model loading: lazy by default; the UI starts first and loads on first generation
+
+Useful overrides:
+
+```bash
+export BERNINI_GPUS=4
+export BERNINI_ULYSSES=4
+export BERNINI_PORT=7860
+export BERNINI_MODEL_DIR=/workspace/bernini_full_ui_handoff/pretrained_models/Bernini-Diffusers
+export BERNINI_BACKGROUND_PRELOAD=1   # optional: start UI, then load model in background
+export BERNINI_EAGER_LOAD=1           # optional: load model before opening UI
+export BERNINI_RESTART=1
+```
+
+Dry-run without loading the model:
+
+```bash
+BERNINI_DRY_RUN=1 /start.d/bernini-ui.sh
+```
+
 ## Models
 
 Supported downloader names:
