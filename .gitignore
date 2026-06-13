@@ -1,0 +1,40 @@
+# Python / local environments
+.venv/
+.py311/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Hugging Face / model caches and downloaded weights
+.hf-cache/
+pretrained_models/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+
+# aria2 / download state
+*.aria2
+deploy/*.log
+deploy/bernini_full_aria2.txt
+
+# Local outputs
+outputs/
+results/
+gradio_cached_examples/
+
+# Split handoff archives and accidental root-level blob downloads
+*.tar
+*.tar.gz
+*.part*
+/6b0f697ab37812cdde1efff750340be4bf0450712b37968180668adefde10bc2
+/7bf211521dcbb695fc6e9d2f4576d1448182844031fc8f8715e1faabb7be1f26
+/af8f69ba8908cc68fad7ed92787250a506c487115e447f027eaa53492918c387
+/e098b8ff50e7bfef93b41867dc01c505a58573823977b61fe617f2822de2be30
+/ff34ee3354ca1c5f0256bef3347daee7f138a747f7272c14786ec6487075e752
