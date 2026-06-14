@@ -22,7 +22,17 @@ try:
     from veomni.utils.constants import IGNORE_INDEX
 except ModuleNotFoundError:
     IGNORE_INDEX = -100
-from veomni.utils import logging
+try:
+    from veomni.utils import logging
+except ModuleNotFoundError:
+    import logging as _logging
+
+    class _LoggingCompat:
+        @staticmethod
+        def get_logger(name):
+            return _logging.getLogger(name)
+
+    logging = _LoggingCompat()
 from .utils.attention_utils import build_custom_attention_mask
 
 logger = logging.get_logger(__name__)
